@@ -111,12 +111,16 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggle}
-            aria-label="Search — open command palette"
             className="hidden h-9 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)]/70 px-3 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg)] sm:flex"
           >
-            <Search className="h-3.5 w-3.5" />
-            <span>Search</span>
-            <kbd className="rounded border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono text-[10px]">
+            <Search aria-hidden="true" className="h-3.5 w-3.5" />
+            <span>
+              Search<span className="sr-only"> — open command palette</span>
+            </span>
+            <kbd
+              aria-hidden="true"
+              className="rounded border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono text-[10px]"
+            >
               ⌘K
             </kbd>
           </button>

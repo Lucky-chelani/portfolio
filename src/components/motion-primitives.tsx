@@ -66,21 +66,31 @@ export function ScrollRuler() {
   const [active, setActive] = useState("home");
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target.id) setActive(visible.target.id);
-      },
-      { rootMargin: "-35% 0px -45% 0px", threshold: [0.05, 0.25, 0.5] }
-    );
+    const updateActive = () => {
+      const marker = window.scrollY + window.innerHeight * 0.42;
+      let current = RULER_SECTIONS[0].id;
+      for (const { id } of RULER_SECTIONS) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= marker) {
+          current = id;
+        }
+      }
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 80
+      ) {
+        current = RULER_SECTIONS[RULER_SECTIONS.length - 1].id;
+      }
+      setActive(current);
+    };
 
-    RULER_SECTIONS.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
+    updateActive();
+    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("resize", updateActive, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateActive);
+      window.removeEventListener("resize", updateActive);
+    };
   }, []);
 
   return (

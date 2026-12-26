@@ -118,7 +118,7 @@ export function HeroSection() {
             </motion.p>
           </div>
 
-          <h1 className="mt-3 font-display text-[clamp(2.35rem,5.4vw,4.15rem)] font-bold leading-[1.03] tracking-[-0.035em] text-[var(--fg)]">
+          <h1 className="mt-3 font-display text-[clamp(2.1rem,4.5vw,3.6rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[var(--fg)]">
             <span className="block overflow-hidden">
               <motion.span
                 initial={{ y: "105%" }}
@@ -139,7 +139,7 @@ export function HeroSection() {
                   animate={{ y: "0%", opacity: 1 }}
                   exit={{ y: "-92%", opacity: 0 }}
                   transition={{ duration: 0.52, ease: EASE_EXPO }}
-                  className="accent-underline block whitespace-nowrap text-[clamp(1.62rem,3.8vw,3.15rem)] leading-[1.18] text-[var(--accent-cyan)]"
+                  className="accent-underline block whitespace-nowrap text-[clamp(1.5rem,3.4vw,2.9rem)] leading-[1.18] text-[var(--accent-cyan)]"
                 >
                   {ROLE_PHRASES[phraseIndex]}
                 </motion.span>
@@ -151,7 +151,7 @@ export function HeroSection() {
                 initial={{ y: "105%" }}
                 animate={{ y: 0 }}
                 transition={{ duration: 0.72, delay: 0.18, ease: EASE_EXPO }}
-                className="block text-[var(--fg-secondary)]"
+                className="block text-[var(--fg-secondary)] sm:whitespace-nowrap"
               >
                 from first commit to store.
               </motion.span>
