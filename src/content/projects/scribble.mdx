@@ -1,0 +1,38 @@
+---
+title: "scribble"
+tagline: "Real-time multiplayer drawing & guessing game over WebSockets"
+category: "Flutter"
+year: "2026"
+role: "Full-Stack Mobile Developer"
+status: "Open Source"
+featuredOrder: 5
+accent: "emerald"
+blueprint: "scribble"
+metrics:
+  - "Socket.IO live sync"
+  - "Express 5 + MongoDB"
+  - "Custom Canvas"
+stack:
+  - "Flutter"
+  - "CustomPainter"
+  - "Socket.IO"
+  - "Node.js"
+  - "Express 5"
+  - "MongoDB"
+githubUrl: "https://github.com/Lucky-chelani/scribble"
+summary: "Bidirectional multiplayer drawing game pairing a custom Flutter paint canvas with a Socket.IO, Express 5, and MongoDB room-state server."
+---
+
+## The Problem
+
+Multiplayer canvas games feel broken the instant strokes lag, players join mid-round out of sync, or room state diverges when someone disconnects. HTTP polling simply cannot carry smooth live freehand strokes.
+
+## How It Works
+
+- **Flutter Client:** Custom drawing surface capturing touch coordinates, stroke colors (`flutter_colorpicker`), and clear/undo events — streaming compact point payloads over `socket_io_client`.
+- **Node.js + Express 5 Server:** Manages WebSocket rooms, turn rotation, hidden word selection, guess checking, and real-time score updates.
+- **MongoDB (`Mongoose`):** Persists room metadata and player records cleanly outside volatile socket listeners.
+
+## Engineering Focus
+
+The fun part of building `scribble` wasn't just drawing lines locally — it was designing compact bidirectional event contracts so every connected client sees smooth strokes, accurate timers, and synchronized lobby transitions with minimal latency.

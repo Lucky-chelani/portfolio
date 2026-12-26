@@ -1,0 +1,40 @@
+---
+title: "Trovia"
+tagline: "Full-stack event booking, checkout & QR/PDF ticketing platform"
+category: "Full-Stack"
+year: "2026"
+role: "Full-Stack Developer"
+status: "Live · 9 GitHub Forks"
+featuredOrder: 4
+accent: "cyan"
+blueprint: "trovia"
+metrics:
+  - "Live on Vercel"
+  - "Razorpay checkout"
+  - "QR + PDF tickets"
+stack:
+  - "React 19"
+  - "Framer Motion"
+  - "Firebase"
+  - "Cloud Functions"
+  - "Razorpay"
+  - "jsPDF"
+githubUrl: "https://github.com/Lucky-chelani/test"
+liveUrl: "https://trovia-one.vercel.app"
+summary: "Production React 19 & Firebase booking platform combining fluid motion, Razorpay checkout flows, Cloud Functions verification, and instant downloadable QR/PDF passes."
+---
+
+## The Problem
+
+Event and trip booking sites frequently split discovery, payment, and ticketing across clunky external redirects. I wanted an end-to-end flow where users discover an experience, pay securely, and leave with a verifiable pass in seconds.
+
+## Architecture & Flow
+
+- **Frontend (`React 19` + `Framer Motion`):** Responsive discovery, interactive date selection, toast notifications (`sonner`), and smooth page/state transitions.
+- **Payments (`Razorpay` + `Firebase Cloud Functions`):** Server-verified checkout flow decoupled from client state so confirmation happens strictly after payment validation.
+- **Instant Ticketing (`qrcode.react` + `html2canvas` + `jsPDF`):** Generates scannable QR-embedded PDF tickets right after booking.
+- **Persistence (`Firestore`):** Structured booking records, Firestore security rules, and composite indexes deployed via Firebase CLI.
+
+## Next Engineering Iteration
+
+The live app currently runs on React 19 over Create React App (`react-scripts 5`). Migrating the bundler to Vite and renaming the public repository from `test` to `trovia` are queued cleanly as the next maintenance pass.

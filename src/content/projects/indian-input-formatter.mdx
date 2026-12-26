@@ -1,0 +1,45 @@
+---
+title: "indian_input_formatter"
+tagline: "Zero-dependency, cursor-safe Indian KYC & fintech formatters for Flutter"
+category: "Open Source"
+year: "2026"
+role: "Author & Maintainer"
+status: "Published · 160/160 pub points"
+featuredOrder: 1
+accent: "cyan"
+blueprint: "formatter"
+metrics:
+  - "160 / 160 pub points"
+  - "0 external deps"
+  - "8 formatters + WASM"
+stack:
+  - "Dart 3"
+  - "Flutter"
+  - "Verhoeff Checksum"
+  - "Luhn Mod-36"
+  - "WebAssembly"
+githubUrl: "https://github.com/Lucky-chelani/indian_input_formatter"
+pubDevUrl: "https://pub.dev/packages/indian_input_formatter"
+summary: "Published Flutter package solving cursor drift and checksum validation for Aadhaar, PAN, GSTIN, IFSC, UPI, +91 phones, PIN codes, and INR lakhs/crores."
+---
+
+## The Problem
+
+Most quick-and-dirty Indian input formatters break the moment a user edits the **middle** of a field, deletes a space, or pastes a raw string from SMS. The cursor jumps to the end, validation relies on shallow regexes that let invalid Aadhaar/GSTIN numbers through, and apps drag in heavy dependencies just to format rupees.
+
+## Engineering Approach
+
+I designed `indian_input_formatter` as a **pure Dart & Flutter** package with **zero third-party dependencies** and verified publisher ownership on `luckychelani.tech`.
+
+- **Cursor-safe formatting contract:** Every formatter computes the new cursor position relative to logical characters before the selection offset — so mid-string insertions, backspaces across separator spaces, and clipboard pastes behave predictably.
+- **Mathematical checksum validation:**
+  - **Aadhaar (`Verhoeff`):** Uses the dihedral group **D₅** multiplication and permutation tables to catch all single-digit errors and adjacent transpositions.
+  - **GSTIN (`Luhn Mod-36`):** Computes the weighted alphanumeric sum across the first 14 characters over a base-36 alphabet and verifies the 15th check character.
+- **Drop-in ergonomics:** Ships `IndianTextFormField` with pre-wired formatters, `FormFieldValidator` contracts, keyboard types, and labels.
+- **Cross-platform & WASM ready:** Targets Android, iOS, Web (including WebAssembly), Windows, macOS, and Linux.
+
+## What I Learned
+
+Scoring **160/160 pub points** forced discipline around API ergonomics, analyzer strictness (`flutter_lints` v6), dartdoc coverage, license clarity (MIT), and deterministic unit testing across awkward cursor edge cases.
+
+> Try the live interactive TypeScript mirror right below — every keystroke runs the exact same Verhoeff and Luhn Mod-36 tables from `lib/src/validators/checksums/`.
